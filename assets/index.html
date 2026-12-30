@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="format-detection" content="telephone=no">
+    <title>hithub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <button id="brand-home" class="brand" type="button" aria-label="hithub 首页">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M11.5 9.5 6 16l5.5 6.5" stroke="#f0f6fc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.5 9.5 26 16l-5.5 6.5" stroke="#f0f6fc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 7.5v9.2" stroke="#3fb950" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="m11.7 15.2 4.3 5 4.3-5" fill="#3fb950"/>
+                    </svg>
+                </span>
+                <span class="brand-name">hithub</span>
+            </button>
+            <div class="topbar-actions">
+                <button id="open-settings" class="icon-btn" type="button" aria-label="打开设置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>
+                        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.65 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.55a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.35 9c.14.6.67 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section id="view-discover" class="view">
+            <div class="hero">
+                <p class="eyebrow">GITHUB 项目搜索引擎</p>
+                <h1>想找的项目，<span>一搜就下。</span></h1>
+                <p class="hero-sub">说人话就行。比如「安卓下载器」「免费看小说的阅读器」。</p>
+
+                <form id="search-form" class="search-shell" autocomplete="off" role="search">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 4.4 4.4"/>
+                        </svg>
+                    </span>
+                    <label class="sr-only" for="search-input">搜索 GitHub 项目</label>
+                    <input id="search-input" type="search" inputmode="search" enterkeyhint="search"
+                           placeholder="搜项目，如：安卓下载器" maxlength="160"
+                           autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+                    <button id="search-submit" class="search-submit" type="submit">搜索</button>
+                </form>
+
+                <div id="intent-row" class="intent-row" hidden></div>
+
+                <div id="filters" class="filters" hidden>
+                    <label class="filter-field">
+                        <span>语言</span>
+                        <select id="filter-language" aria-label="按编程语言筛选">
+                            <option value="">全部</option>
+                        </select>
+                    </label>
+                    <label class="filter-field">
+                        <span>Star</span>
+                        <select id="filter-stars" aria-label="按 Star 数量筛选">
+                            <option value="0">不限</option>
+                            <option value="100">100+</option>
+                            <option value="1000">1k+</option>
+                            <option value="5000">5k+</option>
+                            <option value="10000">1万+</option>
+                            <option value="50000">5万+</option>
+                        </select>
+                    </label>
+                    <label class="filter-field">
+                        <span>排序</span>
+                        <select id="filter-sort" aria-label="搜索结果排序方式">
+                            <option value="best">综合</option>
+                            <option value="stars">最多 Star</option>
+                            <option value="updated">最近更新</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div id="discover-home">
+                <section class="section">
+                    <div class="section-head">
+                        <h2>从哪儿开始</h2>
+                        <span class="section-note">点一下就能搜</span>
+                    </div>
+                    <div id="category-list" class="category-grid"></div>
+                </section>
+
+                <section class="section">
+                    <div class="section-head">
+                        <h2>最近热门</h2>
+                        <span id="trending-note" class="section-note">近 30 天新项目</span>
+                    </div>
+                    <div id="trending-list" class="repo-list"></div>
+                </section>
+
+                <section id="history-section" class="section" hidden>
+                    <div class="section-head">
+                        <h2>最近搜索</h2>
+                        <button id="history-clear" class="text-btn" type="button">清空</button>
+                    </div>
+                    <div id="history-chips" class="chip-wrap"></div>
+                </section>
+
+                <div class="tip-card">
+                    <span class="tip-icon" aria-hidden="true">✦</span>
+                    <p><b>搜得更准一点：</b>在右上角设置里填入一个 GitHub Token，搜索额度会从每分钟 10 次提升到 30 次，还能避免匿名接口偶尔排队。</p>
+                </div>
+            </div>
+
+            <div id="results" hidden>
+                <div id="results-head" class="results-head"></div>
+                <div id="result-list" class="repo-list"></div>
+                <button id="load-more" class="load-more" type="button" hidden>加载更多</button>
+                <div id="results-foot" class="results-foot"></div>
+            </div>
+        </section>
+
+        <section id="view-favorites" class="view" hidden>
+            <div class="view-head">
+                <div>
+                    <p class="eyebrow">你的收藏</p>
+                    <h1>先收着，回头再下。</h1>
+                    <p id="favorites-sub" class="view-sub">收藏的项目会留在这台设备上。</p>
+                </div>
+            </div>
+            <div id="favorites-list" class="repo-list"></div>
+            <div id="favorites-empty" class="empty-state" hidden>
+                <div class="empty-icon" aria-hidden="true">☆</div>
+                <h3>还没有收藏</h3>
+                <p>搜索时点项目右上角的星标，好项目就不会丢。</p>
+                <button class="btn-primary btn-inline" type="button" data-goto="discover">去发现项目</button>
+            </div>
+        </section>
+
+        <section id="view-downloads" class="view" hidden>
+            <div class="view-head view-head-row">
+                <div>
+                    <p class="eyebrow">下载中心</p>
+                    <h1>下载进度，一眼看到。</h1>
+                    <p class="view-sub">文件保存在手机 <b>Download/hithub</b> 文件夹。</p>
+                </div>
+                <button id="refresh-downloads" class="icon-btn" type="button" aria-label="刷新下载列表">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 11a8 8 0 1 0-2.34 6.34"/>
+                        <path d="M20 4v7h-7"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="downloads-list" class="download-list"></div>
+            <div id="downloads-empty" class="empty-state" hidden>
+                <div class="empty-icon" aria-hidden="true">↓</div>
+                <h3>还没有下载</h3>
+                <p>在搜索结果或项目详情里点「下载 ZIP」，就能把源码带回来。</p>
+                <button class="btn-primary btn-inline" type="button" data-goto="discover">去搜索项目</button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-btn is-active" type="button" data-tab="discover">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <circle cx="10.8" cy="10.8" r="6.8"/>
+                    <path d="m16 16 4.4 4.4"/>
+                </svg>
+            </span>
+            <span>发现</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="favorites">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3.6 2.58 5.23 5.77.84-4.18 4.07.99 5.75L12 16.78 6.84 19.5l.99-5.75L3.65 9.67l5.77-.84L12 3.6Z"/>
+                </svg>
+            </span>
+            <span>收藏</span>
+            <span id="nav-fav-count" class="nav-count" hidden>0</span>
+        </button>
+        <button class="nav-btn" type="button" data-tab="downloads">
+            <span class="nav-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5v11"/>
+                    <path d="m7.5 10.5 4.5 4.5 4.5-4.5"/>
+                    <path d="M4.5 20h15"/>
+                </svg>
+            </span>
+            <span>下载</span>
+            <span id="nav-dl-count" class="nav-count nav-count-live" hidden>0</span>
+        </button>
+    </nav>
+</div>
+
+<div id="sheet-layer" class="sheet-layer" hidden>
+    <div class="sheet-backdrop" data-close-sheet></div>
+
+    <section id="detail-sheet" class="sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <header class="sheet-head">
+            <span id="detail-avatar" class="avatar avatar-lg avatar-fallback" aria-hidden="true"></span>
+            <div class="sheet-heading">
+                <div id="detail-owner" class="detail-owner"></div>
+                <h2 id="detail-title" class="detail-title"></h2>
+            </div>
+            <button id="detail-share" class="icon-btn icon-btn-small" type="button" aria-label="分享项目">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="2.6"/>
+                    <circle cx="6" cy="12" r="2.6"/>
+                    <circle cx="18" cy="19" r="2.6"/>
+                    <path d="m8.4 10.7 7.2-4.2"/>
+                    <path d="m8.4 13.3 7.2 4.2"/>
+                </svg>
+            </button>
+            <button class="icon-btn icon-btn-small" type="button" data-close-sheet aria-label="关闭详情">×</button>
+        </header>
+        <div id="detail-body" class="sheet-body"></div>
+        <footer class="sheet-footer">
+            <button id="detail-download-source" class="btn-primary" type="button">下载源码 ZIP</button>
+            <div class="sheet-footer-row">
+                <button id="detail-clone" class="btn-secondary" type="button">复制克隆命令</button>
+                <button id="detail-open-github" class="btn-secondary" type="button">在 GitHub 打开</button>
+            </div>
+        </footer>
+    </section>
+
+    <section id="settings-sheet" class="sheet settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+        <div class="sheet-grab" aria-hidden="true"></div>
+        <header class="sheet-head">
+            <div class="sheet-heading">
+                <div class="detail-owner">hithub</div>
+                <h2 id="settings-title" class="detail-title">设置</h2>
+            </div>
+            <button class="icon-btn icon-btn-small" type="button" data-close-sheet aria-label="关闭设置">×</button>
+        </header>
+        <div class="sheet-body">
+            <section class="setting-section">
+                <div class="setting-title-row">
+                    <h3>GitHub Token</h3>
+                    <span id="token-state" class="badge badge-muted">未设置</span>
+                </div>
+                <p class="setting-desc">不填也能搜索。匿名访问时搜索每分钟 10 次，其余接口每小时 60 次；填入 Token 后额度更高，遇到限流时更从容。</p>
+                <label class="sr-only" for="token-input">GitHub Token</label>
+                <input id="token-input" class="text-input" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false" autocapitalize="off">
+                <div class="settings-actions">
+                    <button id="save-token" class="btn-primary btn-compact" type="button">保存</button>
+                    <button id="clear-token" class="btn-secondary btn-compact" type="button">清除</button>
+                    <button id="make-token" class="btn-ghost btn-compact" type="button">去创建</button>
+                </div>
+                <p class="field-hint">Token 只保存在本机 WebView 的私有存储里，并且只会发给 api.github.com。搜索和下载均针对公开仓库；公开仓库不需要勾选任何权限。</p>
+            </section>
+
+            <section class="setting-section setting-list">
+                <button id="clear-cache" class="menu-row" type="button">
+                    <span>
+                        <b>清除接口缓存</b>
+                        <em>清掉热门、搜索、README 和 Release 的临时缓存</em>
+                    </span>
+                    <span class="menu-arrow">›</span>
+                </button>
+                <button id="open-github" class="menu-row" type="button">
+                    <span>
+                        <b>打开 GitHub</b>
+                        <em>在浏览器里继续逛</em>
+                    </span>
+                    <span class="menu-arrow">↗</span>
+                </button>
+            </section>
+
+            <section class="about-block">
+                <div class="about-brand">
+                    <span class="brand-mark brand-mark-small" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="M11.5 9.5 6 16l5.5 6.5" stroke="#f0f6fc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20.5 9.5 26 16l-5.5 6.5" stroke="#f0f6fc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 7.5v9.2" stroke="#3fb950" stroke-width="2.8" stroke-linecap="round"/>
+                            <path d="m11.7 15.2 4.3 5 4.3-5" fill="#3fb950"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <b>hithub</b>
+                        <span>版本 <span id="app-version">1.0.0</span></span>
+                    </div>
+                </div>
+                <p>说人话，搜项目，点一下下载。免登录可用，全部搜索都走 GitHub 官方接口。</p>
+            </section>
+        </div>
+    </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

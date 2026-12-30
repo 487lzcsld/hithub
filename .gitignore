@@ -1,0 +1,15 @@
+# Build output — the APK is published as a GitHub Release, not committed.
+/build/
+*.apk
+
+# Signing material — NEVER publish your private keystore.
+/key/
+*.jks
+*.keystore
+
+# Local editor/tooling files
+.idea/
+.gradle/
+local.properties
+.DS_Store
+*.log
